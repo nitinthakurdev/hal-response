@@ -1,5 +1,5 @@
 {
-  "version": "0.1.8",
+  "version": "0.0.1",
   "license": "MIT",
   "description": "hal responses",
   "engines": {
@@ -22,9 +22,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/nitinthakurdev/hal-response.git"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   },
   "exports": {
     ".": {
