@@ -1,4 +1,4 @@
-import { HalError } from "@/configuration";
+import { HalError } from "@/errorConfig";
 import { StatusCodes } from "http-status-codes";
 
 
