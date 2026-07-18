@@ -1,4 +1,4 @@
-import { CustomError } from "@/configration";
+import { CustomError } from "../configration.js";
 import { StatusCodes } from "http-status-codes";
 
 

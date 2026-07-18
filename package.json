@@ -1,5 +1,5 @@
 {
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "MIT",
   "description": "hal responses",
   "engines": {
@@ -28,20 +28,16 @@
       "types": "./src/index.d.ts",
       "import": "./esm/index.js",
       "require": "./cjs/index.js"
-    },
-    "./icons": {
-      "import": "./esm/icons/index.js",
-      "require": "./cjs/icons/index.js"
     }
   },
   "types": "./src/index.d.ts",
   "devDependencies": {
     "@babel/cli": "^8.0.4",
     "@babel/preset-env": "^8.0.2",
-    "@babel/preset-typescript": "^8.0.1"
+    "@babel/preset-typescript": "^8.0.1",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "http-status-codes": "^2.3.0",
-    "typescript": "^7.0.2"
+    "http-status-codes": "^2.3.0"
   }
 }

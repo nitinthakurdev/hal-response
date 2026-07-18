@@ -1,4 +1,4 @@
-import { SerializedErrorResponse } from "./types/error";
+import type { SerializedErrorResponse } from "./types/error.js";
 
 /**
  * Base class for all operational (expected) errors thrown by this package.
