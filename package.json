@@ -1,5 +1,5 @@
 {
-  "version": "0.0.0",
+  "version": "0.0.1",
   "license": "MIT",
   "description": "hal responses",
   "engines": {
@@ -41,7 +41,7 @@
     "@babel/preset-typescript": "^8.0.1"
   },
   "dependencies": {
-    "express": "^5.2.1",
+    "http-status-codes": "^2.3.0",
     "typescript": "^7.0.2"
   }
 }
