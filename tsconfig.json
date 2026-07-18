@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "rootDir": "./src",
-    "outDir": "./dist",
+    "outDir": "./build/src",
 
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
@@ -25,7 +25,10 @@
     "verbatimModuleSyntax": false,
     "isolatedModules": true,
     "moduleDetection": "force",
-    "skipLibCheck": true
+    "skipLibCheck": false,
+    "paths": {
+      "@/*":["./src/*"]
+    }
   },
   "include": ["src"]
 }

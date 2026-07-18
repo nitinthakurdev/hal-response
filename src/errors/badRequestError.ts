@@ -1,4 +1,4 @@
-import { HalError } from "../configuration.js";
+import { HalError } from "@/configuration";
 import { StatusCodes } from "http-status-codes";
 
 

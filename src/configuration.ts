@@ -1,4 +1,4 @@
-import type { HalLinks, SerializedErrorResponse } from "./types/error.js";
+import type { HalLinks, SerializedErrorResponse } from "@/types/error";
 
 /**
  * Base class for all operational (expected) errors thrown by this package.
@@ -41,7 +41,7 @@ export abstract class HalError extends Error {
      * `details`, extra `meta` fields, `requestId` and HAL `_links` are
      * included only when present.
      */
-    serialize(requestId?: string, links?: HalLinks): SerializedErrorResponse {
+    serialize(links?: HalLinks, requestId?: string,): SerializedErrorResponse {
         return {
             success: false,
             statusCode: this.statusCode,

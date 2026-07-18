@@ -16,6 +16,10 @@ module.exports = () => ({
             },
         ],
     ],
+    plugins: [
+        // rewrite "@/x.js" imports to relative paths in the emitted JS
+        ['module-resolver', { root: ['./src'], alias: { '@': './src' } }],
+    ],
     assumptions: {
         setPublicClassFields: true,
         privateFieldsAsProperties: true,
