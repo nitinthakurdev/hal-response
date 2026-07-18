@@ -10,7 +10,7 @@ for the client.
 npm install hal-response
 ```
 
-Requires Node.js >= 20.
+Requires Node.js >= 22.
 
 ## Quick start
 
