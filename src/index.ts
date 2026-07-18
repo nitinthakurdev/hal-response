@@ -5,11 +5,11 @@
  * import from "hal-response" directly.
  */
 
-// Shape of the JSON error body returned by `serilizedErrorResponse()`
-export type { SerializedErrorResponse } from "./types/error.js";
+// Shape of the JSON error body returned by `serialize()`
+export type { SerializedErrorResponse, HalLinks } from "./types/error.js";
 
 // Abstract base class — extend this to create your own error types
-export { CustomError } from "./configration.js";
+export { HalError } from "./configuration.js";
 
 // Ready-made error classes (one per HTTP status)
 export { BadRequestError } from "./errors/BadRequest.js";

@@ -1,8 +1,8 @@
-import { CustomError } from "../configration.js";
+import { HalError } from "../configuration.js";
 import { StatusCodes } from "http-status-codes";
 
 
-export class BadRequestError extends CustomError {
+export class BadRequestError extends HalError {
     statusCode = StatusCodes.BAD_REQUEST;
     code = "BAD_REQUEST";
     constructor(message: string, details?: Record<string, any>[], meta?: Record<string, any>) {

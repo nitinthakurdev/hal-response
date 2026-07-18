@@ -22,20 +22,53 @@ throw new BadRequestError("Invalid request payload", [
 ]);
 ```
 
-Catch it in your error middleware and serialize it:
+Catch it in your Express error middleware and serialize it. The handler below
+also adds a HAL-style `_links.self` pointing at the URL that failed:
+
+<details open>
+<summary><b>TypeScript</b></summary>
 
 ```ts
-import { CustomError } from "hal-response";
+import { HalError } from "hal-response";
+import type { Application, Request, Response, NextFunction } from "express";
 
-app.use((err, req, res, next) => {
-  if (err instanceof CustomError) {
-    return res
-      .status(err.statusCode)
-      .json(err.serilizedErrorResponse(req.id));
-  }
-  next(err);
-});
+function errorHandler(app: Application): void {
+  app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof HalError) {
+      res.status(err.statusCode).json(
+        err.serialize(req.id, { self: { href: req.originalUrl } })
+      );
+      return;
+    }
+    next(err); // not one of ours — let Express handle it
+  });
+}
 ```
+
+</details>
+
+<details>
+<summary><b>JavaScript</b></summary>
+
+```js
+const { HalError } = require("hal-response");
+
+function errorHandler(app) {
+  app.use((err, req, res, next) => {
+    if (err instanceof HalError) {
+      res.status(err.statusCode).json(
+        err.serialize(req.id, { self: { href: req.originalUrl } })
+      );
+      return;
+    }
+    next(err); // not one of ours — let Express handle it
+  });
+}
+```
+
+</details>
+
+Register it after all your routes: `errorHandler(app)`.
 
 ## Response shape
 
@@ -58,21 +91,23 @@ app.use((err, req, res, next) => {
 ```
 
 - `error.details` is included only when the error was created with details.
-- `meta.requestId` is included only when passed to `serilizedErrorResponse()`.
+- `meta.requestId` is included only when passed to `serialize()`.
 - `meta.timestamp` is always generated (ISO 8601).
 - Extra fields passed as the error's `meta` argument are merged into `meta`.
+- `_links` (HAL links) is included only when passed as the second argument:
+  `serialize(requestId, { self: { href: "/users" } })`.
 
 ## API
 
-### `CustomError` (abstract)
+### `HalError` (abstract)
 
 Base class for all errors. Extend it to create your own error types:
 
 ```ts
-import { CustomError } from "hal-response";
+import { HalError } from "hal-response";
 import { StatusCodes } from "http-status-codes";
 
-export class NotFoundError extends CustomError {
+export class NotFoundError extends HalError {
   statusCode = StatusCodes.NOT_FOUND;
   code = "NOT_FOUND";
 }
@@ -86,7 +121,7 @@ export class NotFoundError extends CustomError {
 | `details` | Optional array of extra error info (e.g. field validation issues) |
 | `meta` | Optional extra fields merged into the response `meta` |
 | `isOperational` | Always `true` — marks expected, handled errors |
-| `serilizedErrorResponse(requestId?)` | Builds the JSON response body shown above |
+| `serialize(requestId?, links?)` | Builds the JSON response body shown above |
 
 ### Built-in error classes
 
@@ -96,7 +131,7 @@ export class NotFoundError extends CustomError {
 
 ### `SerializedErrorResponse`
 
-TypeScript type of the object returned by `serilizedErrorResponse()`.
+TypeScript type of the object returned by `serialize()`.
 
 ## License
 

@@ -1,14 +1,14 @@
-import type { SerializedErrorResponse } from "./types/error.js";
+import type { HalLinks, SerializedErrorResponse } from "./types/error.js";
 
 /**
  * Base class for all operational (expected) errors thrown by this package.
  *
  * Subclasses define a `statusCode` and `code`, and instances carry an
  * optional `details` array so errors can be serialized into a consistent
- * JSON response for the client via `serilizedErrorResponse()`.
+ * JSON response for the client via `serialize()`.
  */
 
-export abstract class CustomError extends Error {
+export abstract class HalError extends Error {
     public abstract statusCode: number;
     public abstract code: string;
     public details?: Record<string, any>[] | undefined;
@@ -38,13 +38,14 @@ export abstract class CustomError extends Error {
 
     /**
      * Builds the JSON error body sent to the client.
-     * `details` and extra `meta` fields are included only when present;
-     * `requestId` only when passed.
+     * `details`, extra `meta` fields, `requestId` and HAL `_links` are
+     * included only when present.
      */
-    serilizedErrorResponse(requestId?: string): SerializedErrorResponse {
+    serialize(requestId?: string, links?: HalLinks): SerializedErrorResponse {
         return {
             success: false,
             statusCode: this.statusCode,
+            ...(links ? { _links: links } : {}),
             error: {
                 code: this.code,
                 message: this.message,
