@@ -9,7 +9,7 @@ import type { HalLinks } from "./error.js";
 export interface SerializedSuccessResponse<T = unknown> {
     success: true;
     statusCode: number;
-    service: string;
+    service?: string;
     _links?: HalLinks;
     data: T;
     meta: {
@@ -21,7 +21,7 @@ export interface SerializedSuccessResponse<T = unknown> {
 
 /** Identifies which service produced a response. */
 export interface HalSuccessConfig {
-    service: string;  // e.g. "userService"
+    service?: string;  // e.g. "userService" (optional)
 }
 
 /** Optional per-response extras. */

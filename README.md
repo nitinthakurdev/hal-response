@@ -56,6 +56,9 @@ if (body.success) {
 }
 ```
 
+> `service` is optional. If you construct `HalSuccess` without one
+> (`new HalSuccess()`), the field is omitted from the response entirely.
+
 **Error**
 
 ```json
@@ -256,7 +259,8 @@ export const createUser = AsyncHandler(async (req, res) => {
 });
 ```
 
-The configured `service` is emitted at the top level of every response.
+The configured `service` is emitted at the top level of every response. It is
+optional — call `new HalSuccess()` with no argument (or `{}`) to omit it.
 
 ### Success methods
 
@@ -405,7 +409,8 @@ Key points:
 
 ### `HalSuccess`
 
-Constructed with `{ service: string }`. Methods: `ok`, `created`, `accepted`,
+Constructed with `{ service?: string }` (the argument and `service` are both
+optional). Methods: `ok`, `created`, `accepted`,
 `noContent`, `partialContent`, and the general `serialize(data, statusCode?, opts?)`.
 
 ### `AsyncHandler(fn)`

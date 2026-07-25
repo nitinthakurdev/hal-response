@@ -14,16 +14,16 @@ import { StatusCodes } from "http-status-codes";
  *   res.json(response.ok(user));
  */
 export class HalSuccess {
-    public service: string;
+    public service?: string | undefined;
 
-    constructor(config: HalSuccessConfig) {
+    constructor(config: HalSuccessConfig = {}) {
         this.service = config.service;
     }
 
     /**
-     * Builds the JSON success body. `service` sits at the top level (after
-     * `success`, before `data`); `_links`, extra `meta` fields and
-     * `requestId` are included only when present.
+     * Builds the JSON success body. `service` (when configured) sits at the
+     * top level after `success`; `service`, `_links`, extra `meta` fields and
+     * `requestId` are all included only when present.
      */
     serialize<T>(
         data: T,
@@ -33,7 +33,7 @@ export class HalSuccess {
         return {
             success: true,
             statusCode,
-            service: this.service,
+            ...(this.service ? { service: this.service } : {}),
             ...(opts?.links ? { _links: opts.links } : {}),
             data,
             meta: {
