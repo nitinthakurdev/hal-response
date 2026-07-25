@@ -10,6 +10,7 @@ export interface SerializedSuccessResponse<T = unknown> {
     success: true;
     statusCode: number;
     service?: string;
+    message?: string;
     _links?: HalLinks;
     data: T;
     meta: {
@@ -26,6 +27,7 @@ export interface HalSuccessConfig {
 
 /** Optional per-response extras. */
 export interface SerializeOptions {
+    message?: string;
     links?: HalLinks;
     requestId?: string;
     meta?: Record<string, any>;

@@ -22,7 +22,8 @@ export class HalSuccess {
 
     /**
      * Builds the JSON success body. `service` (when configured) sits at the
-     * top level after `success`; `service`, `_links`, extra `meta` fields and
+     * top level after `success`, followed by the optional human-readable
+     * `message`; `service`, `message`, `_links`, extra `meta` fields and
      * `requestId` are all included only when present.
      */
     serialize<T>(
@@ -34,6 +35,7 @@ export class HalSuccess {
             success: true,
             statusCode,
             ...(this.service ? { service: this.service } : {}),
+            ...(opts?.message ? { message: opts.message } : {}),
             ...(opts?.links ? { _links: opts.links } : {}),
             data,
             meta: {

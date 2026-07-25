@@ -51,6 +51,7 @@ if (body.success) {
   "success": true,
   "statusCode": 200,
   "service": "userService",
+  "message": "User fetched",
   "data": { "id": 1, "name": "Nitin" },
   "meta": { "requestId": "req_1", "timestamp": "2026-07-18T10:00:01Z" }
 }
@@ -74,7 +75,7 @@ if (body.success) {
 }
 ```
 
-Optional fields (`_links`, `details`, `requestId`, extra `meta`) appear **only
+Optional fields (`message`, `_links`, `details`, `requestId`, extra `meta`) appear **only
 when you provide them**. `meta.timestamp` is always generated.
 
 ---
@@ -274,10 +275,11 @@ optional — call `new HalSuccess()` with no argument (or `{}`) to omit it.
 
 Anything else: `serialize(data, statusCode, opts?)`.
 
-`opts` is `{ links?, requestId?, meta? }` — all optional:
+`opts` is `{ message?, links?, requestId?, meta? }` — all optional:
 
 ```ts
 response.ok(users, {
+  message: "Users fetched",
   links: { self: { href: "/users" }, next: { href: "/users?page=2" } },
   requestId: req.headers["x-request-id"],
   meta: { total: 128 },
