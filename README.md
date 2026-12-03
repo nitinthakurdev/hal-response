@@ -15,7 +15,7 @@ only needs to understand one format.
 npm install hal-response
 ```
 
-Requires **Node.js >= 22** and **Express 5**.
+Requires **Node.js >= 24** and **Express 5**.
 
 ## Table of contents
 
