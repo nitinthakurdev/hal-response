@@ -14,6 +14,10 @@ export type { SerializedSuccessResponse, HalSuccessConfig, SerializeOptions } fr
 export { AsyncHandler } from "@/utils/asyncHandler";
 export type { AsyncController } from "@/utils/asyncHandler";
 
+// Pretty, colored console logger tagged with service and/or filename
+export { createLogger } from "@/utils/logger";
+export type { LoggerOptions } from "@/utils/logger";
+
 // Request validation middleware — one per schema library
 export { zodValidator } from "@/validators/zodValidator";
 export { yupValidator } from "@/validators/yupValidator";

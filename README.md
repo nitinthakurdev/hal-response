@@ -28,6 +28,7 @@ Requires **Node.js >= 24** and **Express 5**.
 - [Errors](#errors)
 - [AsyncHandler](#asynchandler)
 - [Request validation](#request-validation): `zodValidator`, `yupValidator`, `joiValidator`, `vineValidator`
+- [Logger](#logger)
 - [API reference](#api-reference)
 
 ---
@@ -690,7 +691,81 @@ export const myValidator = createValidator<MySchema>(async (schema, data) => {
 
 ---
 
+## Logger
+
+`createLogger` gives you a colored console logger (built on [winston](https://github.com/winstonjs/winston)).
+Every line it writes is tagged with the service name and/or filename you pass, so you can tell
+where a log came from.
+
+```ts
+import { createLogger } from "hal-response";
+
+const logger = createLogger({ service: "server", filename: "app.ts" });
+
+logger.info("Server running on port 5000");
+logger.error(new Error("Database connection failed"));
+logger.warn("Slow query", { durationMs: 1200 });
+```
+
+Output:
+
+```
+INFO:
+    message: "Server running on port 5000"
+    service: "server"
+    filename: "app.ts"
+WARN:
+    message: "Slow query"
+    service: "server"
+    filename: "app.ts"
+    durationMs: 1200
+```
+
+Levels are colored: `error` red, `warn` yellow, `info` green, `http` magenta, `debug` cyan.
+For an `Error`, the stack trace is logged.
+
+### Options: all optional
+
+| Option     | Type     | Logged as  | Example         |
+| ---------- | -------- | ---------- | --------------- |
+| `service`  | `string` | `service`  | `"auth"`        |
+| `filename` | `string` | `filename` | `"userRoute.ts"`|
+
+```ts
+createLogger("server");                                  // service only (shorthand)
+createLogger({ service: "server" });                     // service only
+createLogger({ filename: "db.ts" });                     // filename only
+createLogger({ service: "server", filename: "app.ts" }); // both
+createLogger();                                          // no tags
+```
+
+Extra fields you pass in a log call are printed under the message:
+
+```ts
+logger.info("User created", { userId: 42 });
+```
+
+### Log level
+
+Set the `LOG_LEVEL` environment variable to choose which levels are printed
+(default `info`). Levels, from most to least important: `error`, `warn`, `info`, `http`, `debug`.
+
+```bash
+LOG_LEVEL=debug node app.js   # print everything
+LOG_LEVEL=error node app.js   # print errors only
+```
+
+Uncaught exceptions and unhandled promise rejections are logged too, and do not exit the process.
+
+---
+
 ## API reference
+
+### `createLogger(options?)`
+
+`(options?: string | { service?: string; filename?: string }) => Logger`. Returns a winston
+`Logger` that tags every line with `service` and/or `filename`. A string is the service name.
+See [Logger](#logger).
 
 ### `HalError` (abstract class)
 
@@ -740,6 +815,7 @@ Builds a validator like the four above for any schema library.
 | `HalSuccessConfig`             | `{ service?: string }`                    |
 | `SerializeOptions`             | `{ message?, links?, requestId?, meta? }` |
 | `AsyncController`              | `(req, res, next) => Promise<unknown>`    |
+| `LoggerOptions`                | `{ service?, filename? }`                 |
 | `ValidatorSchemas<S>`          | `{ body?, params?, query? }`              |
 | `ValidationIssue`              | `{ field, message, location }`            |
 | `ValidationResult`             | What a `createValidator` runner returns   |
